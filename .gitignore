@@ -1,0 +1,19 @@
+
+git init
+
+/var/folders/9w/c19fy_5d6d59hgkkty9dk7100000gn/T/TemporaryItems/NSIRD_screencaptureui_ZF2KWt/Screenshot\ 2026-11-11\ at\ 7.39.52 PM.png .env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+
+venv/
+venv_old/
+.env
+__pycache__/
+*.class
+.DS_Store
+*.java
+docs/VIVA_NOTES.md
+docs/Headout_Viva_Study_Guide.pdf

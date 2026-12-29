@@ -1,0 +1,29 @@
+# Render "Blueprint": tells Render how to run the web app.
+# The DATABASE is NOT hosted by Render (it has no MySQL) - see docs/DEPLOY.md.
+services:
+  - type: web
+    name: headout
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA_PEM
+        sync: false
+      - key: ADMIN_KEY
+        sync: false

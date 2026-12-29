@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headout - Admin</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="style.css?v=20261017">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Admin</h1>
+      <p>Create events, watch the queues and see how sales are going.</p>
+    </section>
+
+    <!-- shown until the admin key is accepted -->
+    <section id="gate" class="panel" style="max-width:460px">
+      <h3>Enter the admin key</h3>
+      <form id="gate-form">
+        <div class="field">
+          <label for="key">Admin key</label>
+          <input id="key" type="password" required autocomplete="off">
+          <span class="hint">It is the ADMIN_KEY value in your .env file.</span>
+        </div>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </form>
+    </section>
+
+    <section id="app" hidden>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+        <button role="tab" data-tab="events" aria-selected="false">Events</button>
+        <button role="tab" data-tab="new" aria-selected="false">Add event</button>
+        <button role="tab" data-tab="venues" aria-selected="false">Venues</button>
+      </div>
+
+      <div id="tab-overview"></div>
+      <div id="tab-events" hidden></div>
+
+      <div id="tab-new" hidden>
+        <form id="event-form" class="panel">
+          <h3>New event</h3>
+          <div class="row">
+            <div class="field"><label for="ev-venue">Venue</label><select id="ev-venue" required></select></div>
+            <div class="field"><label for="ev-date">Date and time</label><input id="ev-date" type="datetime-local" required></div>
+          </div>
+          <div class="field"><label for="ev-title">Title</label><input id="ev-title" type="text" required minlength="2" maxlength="150"></div>
+          <div class="field"><label for="ev-desc">Description <span class="muted">(optional)</span></label><textarea id="ev-desc" maxlength="2000"></textarea></div>
+          <h3 style="margin-top:8px">Ticket types</h3>
+          <p class="muted" style="margin-bottom:10px">The total across all types can't exceed the venue's capacity.</p>
+          <div id="tier-rows" class="tier-rows"></div>
+          <button type="button" class="btn btn-small" id="add-tier" style="margin-top:10px">Add ticket type</button>
+          <p class="form-error" role="alert" id="event-error"></p>
+          <div class="dlg-actions"><button class="btn btn-primary" type="submit">Create event</button></div>
+        </form>
+      </div>
+
+      <div id="tab-venues" hidden>
+        <div class="split">
+          <form id="venue-form" class="panel">
+            <h3>New venue</h3>
+            <div class="field"><label for="v-name">Name</label><input id="v-name" type="text" required minlength="2" maxlength="120"></div>
+            <div class="row">
+              <div class="field"><label for="v-city">City</label><input id="v-city" type="text" required minlength="2" maxlength="80"></div>
+              <div class="field"><label for="v-cap">Capacity</label><input id="v-cap" type="number" required min="1" max="200000"></div>
+            </div>
+            <div class="field"><label for="v-addr">Address <span class="muted">(optional)</span></label><input id="v-addr" type="text" maxlength="255"></div>
+            <p class="form-error" role="alert" id="venue-error"></p>
+            <button class="btn btn-primary" type="submit">Add venue</button>
+          </form>
+          <div class="panel"><h3>All venues</h3><div id="venue-list"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="wl-dialog" aria-labelledby="wl-title"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js?v=20261017"></script>
+  <script src="admin.js?v=20261017"></script>
+</body>
+</html>

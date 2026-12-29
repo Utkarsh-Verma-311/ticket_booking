@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headout - Your Next Experience. Where Life Happens.</title>
+  <meta name="description" content="Headout is a ticket booking website. Browse events, book tickets, and join a fair waitlist when a ticket type sells out.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261017">
+</head>
+<body class="home-page">
+  <header class="site-header"></header>
+
+  <main class="home">
+
+    <!-- ===== HERO: the first thing you see. Events are further down. ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-art" viewBox="0 0 720 420" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <!-- a big ghost ticket: notched sides, perforation, barcode, text lines -->
+        <path d="M68 40H652a28 28 0 0 1 28 28V186a34 34 0 0 0 0 68V352a28 28 0 0 1-28 28H68a28 28 0 0 1-28-28V254a34 34 0 0 0 0-68V68a28 28 0 0 1 28-28z"/>
+        <path d="M500 76V344" stroke-dasharray="10 13"/>
+        <path d="M92 128H360M92 172H268M92 216H320M92 300H190"/>
+        <path d="M542 168V272M562 168V272M578 168V272M600 168V272M616 168V272" stroke-width="4"/>
+        <circle class="dot" cx="604" cy="100" r="9" stroke="none"/>
+      </svg>
+
+      <div class="hero-inner">
+        <h1 id="hero-title" class="hero-title">
+          <span>Your Next Experience.</span>
+          <span class="hero-accent">Where Life Happens.</span>
+        </h1>
+        <p class="hero-desc">
+          Headout is a ticket booking website. Browse upcoming concerts, comedy nights, sports and more,
+          pick a ticket type and book in a few clicks. If a ticket type sells out, join the waitlist and
+          you'll be booked automatically when seats free up.
+        </p>
+        <a class="scroll-cue" href="#events-section">
+          <span class="ring">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+          Scroll down to browse events
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== EVENTS ===== -->
+    <section id="events-section" class="wrap" aria-labelledby="events-title">
+      <h2 id="events-title" class="section-title">Upcoming events</h2>
+
+      <form class="filters" role="search" onsubmit="return false">
+        <label class="visually-hidden" for="q">Search events or venues</label>
+        <input id="q" type="search" placeholder="Search events or venues">
+        <label class="visually-hidden" for="city">City</label>
+        <select id="city"><option value="">All cities</option></select>
+      </form>
+
+      <div id="events" class="tickets" aria-live="polite">
+        <p class="muted">Loading events...</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="event-dialog" aria-labelledby="ev-title"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="app.js?v=20261017"></script>
+  <script src="events.js?v=20261017"></script>
+</body>
+</html>

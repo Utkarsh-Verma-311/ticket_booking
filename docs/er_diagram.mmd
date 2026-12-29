@@ -1,0 +1,54 @@
+erDiagram
+    VENUES ||--o{ EVENTS : hosts
+    EVENTS ||--|{ TICKET_TIERS : offers
+    USERS ||--o{ BOOKINGS : places
+    TICKET_TIERS ||--o{ BOOKINGS : "is booked through"
+    BOOKINGS ||--|{ BOOKING_STATUS_LOG : "is audited in"
+
+    USERS {
+        int user_id PK
+        varchar full_name
+        varchar email UK
+        varchar phone
+        timestamp created_at
+    }
+    VENUES {
+        int venue_id PK
+        varchar name
+        varchar city
+        varchar address
+        int capacity
+    }
+    EVENTS {
+        int event_id PK
+        int venue_id FK
+        varchar title
+        text description
+        datetime event_date
+        enum status "ACTIVE or CANCELLED"
+    }
+    TICKET_TIERS {
+        int tier_id PK
+        int event_id FK
+        varchar tier_name
+        decimal price
+        int total_quantity
+        int available_quantity
+    }
+    BOOKINGS {
+        int booking_id PK
+        int user_id FK
+        int tier_id FK
+        tinyint quantity
+        enum status "CONFIRMED, WAITLISTED, CANCELLED"
+        decimal total_amount
+        timestamp created_at
+        timestamp updated_at
+    }
+    BOOKING_STATUS_LOG {
+        int log_id PK
+        int booking_id FK
+        enum old_status
+        enum new_status
+        timestamp changed_at
+    }
